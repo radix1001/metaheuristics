@@ -20,6 +20,39 @@ method working in a different setting.
 | 04 | [Genetic Algorithm](04_genetic_algorithm.ipynb) | GA | Heuristic, **population** | Natural selection: crossover + mutation |
 | 05 | [Simulated Annealing](05_simulated_annealing.ipynb) | SA | Heuristic, **trajectory** | Cooling of a physical system (Metropolis) |
 
+### In plain words
+
+A jargon-free intuition for each method (the notebooks give the full story):
+
+- **Branch and X** — *Smart exhaustive search.* You want the best of a huge number
+  of options. Instead of trying them all, you split them into groups and use a
+  quick estimate of how good each group could *possibly* be. If a whole group
+  can't beat the best answer you've already found, you throw it away unopened.
+  You keep digging only into the promising groups, so you reach the
+  **guaranteed best** answer without checking everything.
+
+- **Tabu Search** — *Local search with a short memory.* Always step to the best
+  spot nearby — even if it's a little worse than where you stand — so you never
+  get stuck. To avoid walking in circles, you keep a short list of moves you just
+  made and refuse to undo them right away (they are "taboo"). That memory keeps
+  pushing you into fresh territory.
+
+- **Ant Colony Optimization** — *Follow the scent.* Like ants finding food, many
+  simple agents each trace a route and leave "scent" (pheromone) behind. Shorter
+  routes collect more scent because they finish sooner, so the colony gradually
+  piles scent onto the good routes and everyone starts following them. Old scent
+  slowly evaporates, so bad routes are forgotten.
+
+- **Genetic Algorithm** — *Survival of the fittest.* Keep a whole population of
+  candidate solutions. Let the best ones "have children" by mixing two parents
+  (crossover), occasionally tweak a child at random (mutation), and repeat for
+  many generations. Good traits accumulate and the population steadily improves.
+
+- **Simulated Annealing** — *Shake, then let it settle.* Like shaking a box so
+  marbles drop into the lowest dip: shake hard at first (accept even bad moves to
+  jump out of traps), then shake more and more gently. As things "cool down" you
+  accept fewer worsening moves, until the solution settles into a deep, low spot.
+
 ### Exact vs. metaheuristic
 
 Notebook 01 is the only **exact** method: given enough time it returns a
